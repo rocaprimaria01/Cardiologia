@@ -262,6 +262,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:20px 0}
 .redhead .pcount strong{display:block;font-family:'Manrope',var(--disp);font-weight:600;font-size:42px;line-height:1;color:var(--oxb)}
 .redhead .pcount small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
 .shell-red{margin-top:6px}
+.shell-red .toolbar{position:static;transform:none;left:auto;top:auto;margin:14px auto 2px;flex-wrap:wrap;justify-content:center;max-width:100%;background:transparent;border:0;box-shadow:none;backdrop-filter:none;padding:0}
 .shell-red .hero{height:clamp(340px,52vh,520px)}
 
 /* ========================= MÓVIL ========================= */
@@ -839,6 +840,22 @@ html[data-theme="dark"] .ad-cell:last-child .ad-h{color:#7bd4ad}
 .refest-it li{font-size:13px;line-height:1.5;color:var(--ink2,#333)}
 .refest-empty{color:var(--muted);padding:20px;text-align:center}
 
+/* ============ Referencias · Mapa del cuerpo ============ */
+.ref-layout{display:grid;grid-template-columns:238px 1fr;gap:16px;align-items:stretch}
+@media(max-width:860px){.ref-layout{grid-template-columns:1fr}}
+.bodymap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;display:flex;flex-direction:column}
+.bm-head{font:600 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted2);margin-bottom:6px;text-align:center}
+.body-svg{width:100%;height:auto;max-height:60vh;display:block;margin:auto;overflow:visible}
+@media(max-width:860px){.body-svg{max-height:52vh}}
+.body-fill *{fill:var(--surface2);stroke:var(--line);stroke-width:1.4;stroke-linejoin:round}
+.bm-mk{cursor:pointer;outline:none}
+.bm-dot{fill:#9aa6b6;transition:transform .15s,fill .15s;transform-box:fill-box;transform-origin:center}
+.bm-mk:hover .bm-dot,.bm-mk:focus-visible .bm-dot{fill:var(--accent);transform:scale(1.25)}
+.bm-mk.on .bm-dot{fill:#CE1E36;transform:scale(1.45)}
+.bm-lab{font-family:var(--sans);font-size:10px;fill:var(--ink);opacity:0;transition:opacity .15s;pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:3.2px;stroke-linejoin:round}
+.bm-mk:hover .bm-lab,.bm-mk:focus-visible .bm-lab,.bm-mk.on .bm-lab{opacity:1}
+.bm-mk.on .bm-lab{font-weight:700;fill:#CE1E36}
+
 html.embed .pt{display:none!important}
 html.embed .login{padding-top:0}
 html.embed .top .brand,html.embed .top .live,html.embed .top .segwrap,html.embed .top .sp{display:none!important}
@@ -948,13 +965,16 @@ html.embed .top .tabs{flex:1 1 auto;justify-content:flex-start}
  <section class="view" id="v-referencias">
   <div class="redhead"><div><div class="eyebrow" data-i18n="Referencias anatómicas">Referencias anatómicas</div><h2 data-i18n="Modelos 3D">Modelos 3D</h2><p class="sub" data-i18n="Gira con el dedo o el mouse. Toca el modelo para marcar un punto y escribir una nota.">Gira con el dedo o el mouse. Toca el modelo para marcar un punto y escribir una nota.</p></div></div>
   <main class="shell shell-red">
-   <nav class="toolbar" id="refBar" aria-label="Modelos 3D"></nav>
-   <section class="hero ref-hero">
-    <div id="refStage" class="ref-stage"></div>
-    <div id="refLabels" class="ref-labels"></div>
-    <div id="refLoad" class="ref-load"><span class="spin"></span><span data-i18n="Cargando modelo…">Cargando modelo…</span></div>
-    <div class="ref-hint" id="refHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.2 3 8l9-5 9 5-9 5Z"/><circle cx="18" cy="16" r="3"/><path d="M18 14.5v3M16.5 16h3"/></svg><span data-i18n="Toca el modelo para agregar una nota">Toca el modelo para agregar una nota</span></div>
-   </section>
+   <div class="ref-layout">
+    <aside class="bodymap" id="bodyMap"></aside>
+    <section class="hero ref-hero">
+     <div id="refStage" class="ref-stage"></div>
+     <div id="refLabels" class="ref-labels"></div>
+     <div id="refLoad" class="ref-load"><span class="spin"></span><span data-i18n="Cargando modelo…">Cargando modelo…</span></div>
+     <div class="ref-hint" id="refHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.2 3 8l9-5 9 5-9 5Z"/><circle cx="18" cy="16" r="3"/><path d="M18 14.5v3M16.5 16h3"/></svg><span data-i18n="Toca el modelo para agregar una nota">Toca el modelo para agregar una nota</span></div>
+    </section>
+   </div>
+   <nav class="toolbar" id="refBar" aria-label="Modelos 3D" style="margin-top:14px"></nav>
   </main>
   <div class="card" style="margin-top:16px"><div class="list-h"><div><div class="eyebrow" data-i18n="Puntos de referencia">Puntos de referencia</div><h3 style="font-family:var(--disp);font-size:19px" data-i18n="Notas del modelo">Notas del modelo</h3></div><span class="sp"></span><span class="chip" id="refCount">0</span></div><div id="refNotas"></div></div>
  </section>
@@ -1088,7 +1108,7 @@ const DICT={
  "Referencias":"References","Referencias anatómicas":"Anatomical references","Modelos 3D":"3D models",
  "Gira con el dedo o el mouse. Toca el modelo para marcar un punto y escribir una nota.":"Rotate with your finger or mouse. Tap the model to drop a point and write a note.",
  "Toca el modelo para agregar una nota":"Tap the model to add a note","Cargando modelo…":"Loading model…",
- "Puntos de referencia":"Reference points","Notas del modelo":"Model notes","Corazón":"Heart","Corazón (corte)":"Heart (cutaway)","Sistema muscular":"Muscular system",
+ "Puntos de referencia":"Reference points","Notas del modelo":"Model notes","Corazón":"Heart","Corazón (corte)":"Heart (cutaway)","Sistema muscular":"Muscular system","Selecciona una parte del cuerpo":"Select a body part","Mapa del cuerpo":"Body map","Caja torácica":"Rib cage","Pulmones":"Lungs","Cerebro":"Brain","Ojo":"Eye","Oído":"Ear","Estómago":"Stomach","Hígado":"Liver","Páncreas":"Pancreas","Riñón":"Kidney","Rodilla":"Knee",
  "Nueva nota de referencia":"New reference note","Describe el punto que marcaste en el modelo.":"Describe the point you marked on the model.","Nota":"Note","Ej. Válvula mitral":"e.g. Mitral valve","Guardar nota":"Save note","Escribe la nota.":"Write the note.","Nota agregada.":"Note added.",
  "Punto de referencia":"Reference point","Quitar nota":"Remove note","Nota eliminada.":"Note removed.","Quitar":"Remove","Cerrar":"Close",
  "Aún no hay notas en este modelo. Toca el modelo para agregar una.":"No notes on this model yet. Tap the model to add one.",
@@ -2717,9 +2737,19 @@ arrancar();
   const MODS=[
     {id:'corazon',nombre:'Corazón',url:'models/corazon.glb'},
     {id:'corazon-corte',nombre:'Corazón (corte)',url:'models/corazon-corte.glb'},
-    {id:'musculos',nombre:'Sistema muscular',url:'models/musculos.glb'}
+    {id:'musculos',nombre:'Sistema muscular',url:'models/musculos.glb'},
+    {id:'costillas',nombre:'Caja torácica',url:'models/costillas.glb'},
+    {id:'pulmones',nombre:'Pulmones',url:'models/pulmones.glb'},
+    {id:'cerebro',nombre:'Cerebro',url:'models/cerebro.glb'},
+    {id:'ojo',nombre:'Ojo',url:'models/ojo.glb'},
+    {id:'oido',nombre:'Oído',url:'models/oido.glb'},
+    {id:'estomago',nombre:'Estómago',url:'models/estomago.glb'},
+    {id:'higado',nombre:'Hígado',url:'models/higado.glb'},
+    {id:'pancreas',nombre:'Páncreas',url:'models/pancreas.glb'},
+    {id:'rinon',nombre:'Riñón',url:'models/rinon.glb'},
+    {id:'rodilla',nombre:'Rodilla',url:'models/rodilla.glb'}
   ];
-  let renderer,scene,camera,controls,modelRoot,raf,inited=false,curMod='corazon',markers=[],dragInfo=null,gltfLoader=null;
+  let renderer,scene,camera,controls,modelRoot,raf,inited=false,curMod='corazon',markers=[],dragInfo=null,gltfLoader=null,loadSeq=0;
   function getLoader(){
     if(gltfLoader)return gltfLoader;
     gltfLoader=new THREE.GLTFLoader();
@@ -2748,17 +2778,20 @@ arrancar();
     el.addEventListener('pointermove',e=>{if(dragInfo&&Math.hypot(e.clientX-dragInfo.x,e.clientY-dragInfo.y)>7)dragInfo.moved=true;});
     el.addEventListener('pointerup',e=>{const d=dragInfo;dragInfo=null;if(d&&!d.moved)tap(e);});
     window.addEventListener('resize',onResize);
-    onResize();loadModel(curMod);animate();
+    onResize();renderBodyMap();loadModel(curMod);animate();
   }
   function clearModel(){
     if(modelRoot){scene.remove(modelRoot);modelRoot.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{for(const k in m){if(m[k]&&m[k].isTexture)m[k].dispose();}m.dispose&&m.dispose();});}});modelRoot=null;}
     markers=[];const lb=document.getElementById('refLabels');if(lb)lb.innerHTML='';
   }
   function loadModel(id){
+    const seq=++loadSeq;
     curMod=id;clearModel();actualizarBarra();
     const load=document.getElementById('refLoad');if(load)load.classList.remove('hide');
     const mod=MODS.find(m=>m.id===id)||MODS[0];
     getLoader().load(mod.url,g=>{
+      if(seq!==loadSeq){g.scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{for(const k in m){if(m[k]&&m[k].isTexture)m[k].dispose();}m.dispose&&m.dispose();});}});return;}
+      clearModel();
       modelRoot=g.scene;
       const size=new THREE.Box3().setFromObject(modelRoot).getSize(new THREE.Vector3()).length();
       modelRoot.scale.setScalar(2.4/(size||1));
@@ -2807,7 +2840,36 @@ arrancar();
     abrirModal(`<h3>${t('Punto de referencia')}</h3><div class="card" style="margin-top:8px;background:var(--surface2)"><p style="margin:0 0 6px;color:var(--ink);font-size:15px">${esc(nota.nota)}</p><small class="muted">${fLarga((nota.creado||'').slice(0,10))}</small></div><div class="rowb" style="margin-top:16px;justify-content:space-between"><button class="ghost" id="rnDel" style="color:var(--oxb)">${t('Quitar nota')}</button><button class="btn" data-close>${t('Cerrar')}</button></div>`);
     $('#rnDel').onclick=async()=>{await Store.delRefNota(nota.id);quitarMarker(nota.id);cerrarModal();renderNotasList();toast(t('Nota eliminada.'));};
   }
-  function actualizarBarra(){const bar=document.getElementById('refBar');if(!bar)return;bar.innerHTML=MODS.map(m=>`<button class="pnav" type="button" data-mod="${m.id}" aria-pressed="${m.id===curMod?'true':'false'}">${t(m.nombre)}</button>`).join('');$$('[data-mod]',bar).forEach(b=>b.onclick=()=>{if(b.dataset.mod!==curMod)loadModel(b.dataset.mod);});}
+  function actualizarBarra(){const bar=document.getElementById('refBar');if(bar){bar.innerHTML=MODS.map(m=>`<button class="pnav" type="button" data-mod="${m.id}" aria-pressed="${m.id===curMod?'true':'false'}">${t(m.nombre)}</button>`).join('');$$('[data-mod]',bar).forEach(b=>b.onclick=()=>{if(b.dataset.mod!==curMod)loadModel(b.dataset.mod);});}actualizarBody();}
+  /* Mapa del cuerpo: cada punto carga su modelo */
+  const BODY_MK=[
+    {id:'cerebro',x:110,y:34,side:'r'},{id:'ojo',x:100,y:45,side:'l'},{id:'oido',x:132,y:50,side:'r'},
+    {id:'costillas',x:108,y:106,side:'l'},{id:'pulmones',x:90,y:122,side:'l'},{id:'corazon',x:122,y:130,side:'r'},
+    {id:'corazon-corte',x:132,y:146,side:'r'},{id:'estomago',x:92,y:180,side:'l'},{id:'higado',x:132,y:176,side:'r'},
+    {id:'pancreas',x:108,y:194,side:'l'},{id:'rinon',x:140,y:202,side:'r'},{id:'musculos',x:122,y:300,side:'r'},
+    {id:'rodilla',x:96,y:372,side:'l'}
+  ];
+  const BODY_SVG=`<g class="body-fill">
+    <circle cx="110" cy="42" r="23"/><rect x="101" y="60" width="18" height="16" rx="7"/>
+    <path d="M80 86 Q110 76 140 86 L146 150 Q146 176 134 200 L130 252 Q110 264 90 252 L86 200 Q74 176 74 150 Z"/>
+    <g transform="rotate(13 83 92)"><rect x="55" y="88" width="20" height="155" rx="10"/></g>
+    <g transform="rotate(-13 137 92)"><rect x="145" y="88" width="20" height="155" rx="10"/></g>
+    <rect x="87" y="250" width="20" height="212" rx="10"/><rect x="113" y="250" width="20" height="212" rx="10"/>
+  </g>`;
+  function renderBodyMap(){
+    const host=document.getElementById('bodyMap');if(!host)return;
+    const mks=BODY_MK.map(k=>{const mod=MODS.find(m=>m.id===k.id);if(!mod)return '';
+      const lx=k.x+(k.side==='l'?-11:11),anchor=k.side==='l'?'end':'start';
+      return `<g class="bm-mk" data-mod="${k.id}" tabindex="0" role="button" aria-label="${esc(t(mod.nombre))}">
+        <circle class="bm-hit" cx="${k.x}" cy="${k.y}" r="12" fill="transparent"/><circle class="bm-dot" cx="${k.x}" cy="${k.y}" r="5"/>
+        <text class="bm-lab" x="${lx}" y="${k.y+3.4}" text-anchor="${anchor}">${esc(t(mod.nombre))}</text></g>`;}).join('');
+    host.innerHTML=`<div class="bm-head">${t('Selecciona una parte del cuerpo')}</div>
+      <svg class="body-svg" viewBox="0 0 220 480" aria-label="${t('Mapa del cuerpo')}">${BODY_SVG}${mks}</svg>`;
+    host.querySelectorAll('.bm-mk').forEach(g=>{const go=()=>{const id=g.dataset.mod;if(id!==curMod)loadModel(id);};
+      g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
+    actualizarBody();
+  }
+  function actualizarBody(){const host=document.getElementById('bodyMap');if(!host)return;host.querySelectorAll('.bm-mk').forEach(g=>g.classList.toggle('on',g.dataset.mod===curMod));}
   function renderNotasList(){
     const host=document.getElementById('refNotas');if(!host)return;const notas=Store.refNotasDe(curMod);
     const c=document.getElementById('refCount');if(c)c.textContent=notas.length;
@@ -2817,7 +2879,7 @@ arrancar();
   }
   window.iniciarReferencias=function(){
     if(!window.THREE||!THREE.GLTFLoader||!THREE.OrbitControls){const s=stageEl();if(s)s.innerHTML='<div class="ref-load">'+((window.t&&t('No se pudieron cargar las librerías 3D.'))||'3D no disponible')+'</div>';return;}
-    if(!inited)initRef();else{onResize();actualizarBarra();renderNotasList();}
+    if(!inited)initRef();else{onResize();renderBodyMap();actualizarBarra();renderNotasList();}
   };
   window.refRefrescar=function(){if(inited){actualizarBarra();renderNotasList();}};
 })();
